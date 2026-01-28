@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brief Desain: Kemasan Inovatif UMKM</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- 
+    CHOSEN PALETTE: Energetic & Playful (High Contrast for Creative Students)
+    Colors:
+    - Primary Background: #F3F4F6 (Light Gray)
+    - Card Background: #FFFFFF (White)
+    - Primary Text: #1F2937 (Dark Gray)
+    - Accent Purple: #6D28D9
+    - Accent Pink: #DB2777
+    - Accent Orange: #EA580C
+    - Accent Teal: #0D9488
+    -->
+
+    <!--
+    PLAN NARRATIVE & STRUCTURE:
+    1. Header/Hook: High-energy intro defining the mission (Rebranding Local Heroes).
+    2. The Challenge: Contextualizing the problem (Great product, bad packaging).
+    3. The Roadmap (Timeline): A horizontal bar chart visualizing the 4-week sprint.
+    4. Scope of Work (Process): A step-by-step flow diagram using CSS/HTML (No SVG).
+    5. Success Metrics (Rubric): A Donut chart showing the weight of each grading criteria.
+    6. Innovation Toolkit: Cards explaining the 4 required innovation angles using Unicode icons.
+    7. Technical Specs: A checklist for deliverables.
+    8. Footer: Motivational quote.
+
+    VISUALIZATION CHOICES (NO SVG CONFIRMED):
+    1. Grading Rubric -> Goal: Compare/Part-to-Whole -> Visualization: Donut Chart (Chart.js) -> Best for showing percentage breakdown of a whole score.
+    2. Project Timeline -> Goal: Change/Time -> Visualization: Horizontal Bar Chart (Chart.js) -> Clearly shows duration and sequence of phases.
+    3. Design Process -> Goal: Organize/Process -> Visualization: Flexbox Flow Diagram (HTML/CSS) -> Linear progression without using forbidden Mermaid/SVG.
+    4. Innovation Criteria -> Goal: Inform/List -> Visualization: Grid Cards with Unicode Icons -> Visual appeal without prohibited graphics.
+    -->
+
+    <style>
+        /* Custom Chart Container Styling as per requirements */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px; /* Constraint width for readability */
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        
+        /* Custom Utilities */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans text-gray-800">
+
+    <!-- Hero Section -->
+    <header class="bg-gradient-to-r from-purple-700 via-pink-600 to-orange-500 text-white shadow-lg">
+        <div class="container mx-auto px-6 py-12 text-center">
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-4 tracking-tight">
+                Proyek Redesain: <br/>Kemasan UMKM Inovatif
+            </h1>
+            <p class="text-xl md:text-2xl font-light opacity-90 max-w-3xl mx-auto">
+                Proyek Kreatif DKV Kelas XI • David Ahmad Abrory, S.I.Kom
+            </p>
+            <div class="mt-8">
+                <span class="inline-block bg-white text-purple-700 px-6 py-3 rounded-full font-bold shadow-md transform hover:scale-105 transition-transform duration-200 cursor-default">
+                    Target: Inovatif & Solutif
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8 space-y-16">
+
+        <!-- Section 1: The Context -->
+        <section id="context" class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+            <div class="bg-white rounded-xl shadow-md p-8 border-l-8 border-purple-600 h-full">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Latar Belakang</h2>
+                <p class="text-lg leading-relaxed text-gray-600 mb-6">
+                    Banyak produk UMKM lokal memiliki kualitas rasa yang luar biasa, namun seringkali kalah bersaing karena kemasan yang "bisu". Tidak menarik, tidak higienis, dan sulit dibawa.
+                </p>
+                <div class="bg-purple-50 p-4 rounded-lg border border-purple-100">
+                    <p class="font-bold text-purple-800">Tugas Anda:</p>
+                    <p class="text-purple-700">Berikan "Wajah Baru" yang tidak hanya cantik, tapi menyelesaikan masalah (solutif) dan ramah lingkungan.</p>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-md p-8 border-l-8 border-pink-500 h-full">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Deskripsi Proyek</h2>
+                <p class="text-lg leading-relaxed text-gray-600 mb-6">
+                    Pilih satu produk lokal (Keripik, Kopi, Jamu, dll). Ciptakan desain kemasan yang memenuhi dua pilar utama:
+                </p>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="text-center p-4 bg-pink-50 rounded-lg">
+                        <div class="text-4xl mb-2">💡</div>
+                        <h3 class="font-bold text-pink-700">Inovatif</h3>
+                        <p class="text-sm text-gray-500">Fungsi unik & baru</p>
+                    </div>
+                    <div class="text-center p-4 bg-orange-50 rounded-lg">
+                        <div class="text-4xl mb-2">🎨</div>
+                        <h3 class="font-bold text-orange-700">Kreatif</h3>
+                        <p class="text-sm text-gray-500">Visual yang kuat</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Grading Metrics (Donut Chart) -->
+        <section id="grading" class="bg-white rounded-xl shadow-md p-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl font-bold text-gray-800 mb-4 border-b-4 border-teal-500 inline-block">Kriteria Penilaian</h2>
+                    <p class="text-gray-600 mb-6 text-lg">
+                        Bagaimana karya Anda akan dinilai? Fokus utama terbagi antara orisinalitas ide dan eksekusi teknis. Perhatikan bahwa estetika saja tidak cukup; fungsi dan ide memegang peranan terbesar.
+                    </p>
+                    <ul class="space-y-4">
+                        <li class="flex items-center">
+                            <span class="w-4 h-4 rounded-full bg-purple-600 mr-3"></span>
+                            <span class="font-semibold text-gray-700">Orisinalitas Ide (30%):</span>
+                            <span class="ml-2 text-gray-500 text-sm">Seberapa beda dari pasar?</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="w-4 h-4 rounded-full bg-pink-500 mr-3"></span>
+                            <span class="font-semibold text-gray-700">Fungsionalitas (25%):</span>
+                            <span class="ml-2 text-gray-500 text-sm">Keamanan & kemudahan pakai.</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="w-4 h-4 rounded-full bg-orange-500 mr-3"></span>
+                            <span class="font-semibold text-gray-700">Estetika Visual (25%):</span>
+                            <span class="ml-2 text-gray-500 text-sm">Warna, tipografi, layout.</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="w-4 h-4 rounded-full bg-teal-500 mr-3"></span>
+                            <span class="font-semibold text-gray-700">Kerapihan Maket (20%):</span>
+                            <span class="ml-2 text-gray-500 text-sm">Kualitas prototype fisik.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="chart-container">
+                        <canvas id="rubricChart"></canvas>
+                    </div>
+                    <p class="text-center text-sm text-gray-400 mt-2">Distribusi Bobot Penilaian</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Project Timeline (Bar Chart) -->
+        <section id="timeline" class="bg-gray-50 rounded-xl p-8 border border-gray-200">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-gray-800 mb-2">Timeline Proyek: 4 Minggu</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    Manajemen waktu adalah kunci. Proyek ini dibagi menjadi empat fase sprint mingguan. Pastikan setiap milestone tercapai tepat waktu.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Chart Column -->
+                <div class="lg:col-span-2">
+                     <div class="chart-container bg-white p-4 rounded-lg shadow-sm">
+                        <canvas id="timelineChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Detail Column -->
+                <div class="space-y-4">
+                    <div class="bg-white p-4 rounded-lg shadow-sm border-l-4 border-purple-600">
+                        <h4 class="font-bold text-purple-800">Minggu 1: Discovery</h4>
+                        <p class="text-sm text-gray-600">Riset produk UMKM, analisis target pasar, dan pembuatan sketsa ide (Thumbnail).</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-sm border-l-4 border-pink-500">
+                        <h4 class="font-bold text-pink-700">Minggu 2: Structure</h4>
+                        <p class="text-sm text-gray-600">Pembuatan pola jaring-jaring (die-cut) dan digitalisasi desain visual.</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-sm border-l-4 border-orange-500">
+                        <h4 class="font-bold text-orange-700">Minggu 3: Refine</h4>
+                        <p class="text-sm text-gray-600">Finishing desain detail, cek kelengkapan konten, dan asistensi ke pengajar.</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-sm border-l-4 border-teal-500">
+                        <h4 class="font-bold text-teal-700">Minggu 4: Deliver</h4>
+                        <p class="text-sm text-gray-600">Perakitan maket (prototype) fisik, penyusunan moodboard, dan presentasi akhir.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Innovation Criteria (Grid Cards) -->
+        <section id="innovation">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">Pilih Sudut Inovasi Anda</h2>
+            <p class="text-center text-gray-600 mb-10 max-w-3xl mx-auto">
+                Desain yang baik bukan hanya "bagus dilihat". Anda <strong>wajib</strong> menyertakan minimal satu dari elemen inovasi berikut dalam kemasan Anda.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden group">
+                    <div class="h-2 bg-purple-600 w-full"></div>
+                    <div class="p-6 text-center">
+                        <div class="text-5xl mb-4 group-hover:scale-110 transition-transform duration-300">📦</div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Smart Function</h3>
+                        <p class="text-gray-600 text-sm">Kemasan berubah fungsi setelah dipakai. Contoh: Kotak biskuit menjadi mainan atau pot.</p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden group">
+                    <div class="h-2 bg-pink-500 w-full"></div>
+                    <div class="p-6 text-center">
+                        <div class="text-5xl mb-4 group-hover:scale-110 transition-transform duration-300">🔓</div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">User Experience</h3>
+                        <p class="text-gray-600 text-sm">Mekanisme buka/tutup yang unik, fitur resealable praktis, atau ergonomis saat digenggam.</p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden group">
+                    <div class="h-2 bg-teal-500 w-full"></div>
+                    <div class="p-6 text-center">
+                        <div class="text-5xl mb-4 group-hover:scale-110 transition-transform duration-300">🌱</div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Eco-Friendly</h3>
+                        <p class="text-gray-600 text-sm">Material alternatif non-plastik, biodegradability, atau desain minim sampah (zero waste).</p>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden group">
+                    <div class="h-2 bg-orange-500 w-full"></div>
+                    <div class="p-6 text-center">
+                        <div class="text-5xl mb-4 group-hover:scale-110 transition-transform duration-300">📜</div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Storytelling</h3>
+                        <p class="text-gray-600 text-sm">Visual yang kuat menceritakan asal-usul, legenda, atau proses pembuatan produk.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Process Flow (Flex Diagram - NO MERMAID) -->
+        <section id="process" class="bg-white rounded-xl shadow-md p-8">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8 border-l-8 border-orange-500 pl-4">Alur Kerja (Scope of Work)</h2>
+            <p class="mb-8 text-gray-600">
+                Ikuti alur kerja ini untuk memastikan proses desain yang sistematis dan terarah.
+            </p>
+
+            <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0 relative">
+                <!-- Step 1 -->
+                <div class="w-full md:w-1/5 bg-gray-50 border border-gray-200 rounded-lg p-4 text-center z-10 relative">
+                    <div class="w-10 h-10 bg-purple-600 text-white rounded-full flex items-center justify-center mx-auto mb-2 font-bold text-lg">1</div>
+                    <h4 class="font-bold text-gray-800">Riset & Analisis</h4>
+                    <p class="text-xs text-gray-500 mt-1">Identifikasi Target & Masalah</p>
+                </div>
+                
+                <!-- Connector Arrow (Desktop) -->
+                <div class="hidden md:block absolute top-1/2 w-full h-1 bg-gray-200 -z-0"></div>
+                
+                <!-- Step 2 -->
+                <div class="w-full md:w-1/5 bg-gray-50 border border-gray-200 rounded-lg p-4 text-center z-10 relative">
+                    <div class="w-10 h-10 bg-pink-500 text-white rounded-full flex items-center justify-center mx-auto mb-2 font-bold text-lg">2</div>
+                    <h4 class="font-bold text-gray-800">Konsep Desain</h4>
+                    <p class="text-xs text-gray-500 mt-1">USP & Mind Mapping</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="w-full md:w-1/5 bg-gray-50 border border-gray-200 rounded-lg p-4 text-center z-10 relative">
+                    <div class="w-10 h-10 bg-orange-500 text-white rounded-full flex items-center justify-center mx-auto mb-2 font-bold text-lg">3</div>
+                    <h4 class="font-bold text-gray-800">Struktur</h4>
+                    <p class="text-xs text-gray-500 mt-1">Pola Die-Cut Fungsional</p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="w-full md:w-1/5 bg-gray-50 border border-gray-200 rounded-lg p-4 text-center z-10 relative">
+                    <div class="w-10 h-10 bg-teal-500 text-white rounded-full flex items-center justify-center mx-auto mb-2 font-bold text-lg">4</div>
+                    <h4 class="font-bold text-gray-800">Visual Desain</h4>
+                    <p class="text-xs text-gray-500 mt-1">Layout & Ilustrasi</p>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="w-full md:w-1/5 bg-gray-50 border border-gray-200 rounded-lg p-4 text-center z-10 relative">
+                    <div class="w-10 h-10 bg-gray-800 text-white rounded-full flex items-center justify-center mx-auto mb-2 font-bold text-lg">5</div>
+                    <h4 class="font-bold text-gray-800">Prototyping</h4>
+                    <p class="text-xs text-gray-500 mt-1">Maket Fisik Ukuran Asli</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Deliverables Checklist -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+            <div class="bg-gradient-to-br from-gray-800 to-gray-900 text-white rounded-xl shadow-lg p-8">
+                <h3 class="text-2xl font-bold mb-6 flex items-center">
+                    <span class="mr-2">💾</span> Persyaratan Teknis
+                </h3>
+                <ul class="space-y-4">
+                    <li class="flex items-start bg-gray-700 bg-opacity-50 p-3 rounded-lg">
+                        <span class="text-pink-400 mr-2">➜</span>
+                        <div>
+                            <span class="font-bold block">Software</span>
+                            <span class="text-sm text-gray-300">Adobe Illustrator, CorelDRAW, atau Canva (Layouting)</span>
+                        </div>
+                    </li>
+                    <li class="flex items-start bg-gray-700 bg-opacity-50 p-3 rounded-lg">
+                        <span class="text-pink-400 mr-2">➜</span>
+                        <div>
+                            <span class="font-bold block">Output Digital</span>
+                            <span class="text-sm text-gray-300">File Desain Siap Cetak (Format PDF)</span>
+                        </div>
+                    </li>
+                    <li class="flex items-start bg-gray-700 bg-opacity-50 p-3 rounded-lg">
+                        <span class="text-pink-400 mr-2">➜</span>
+                        <div>
+                            <span class="font-bold block">Output Fisik</span>
+                            <span class="text-sm text-gray-300">Maket 3D ukuran asli & rapi</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="bg-white border border-gray-200 rounded-xl shadow-md p-8">
+                <h3 class="text-2xl font-bold mb-6 flex items-center text-gray-800">
+                    <span class="mr-2">📝</span> Konten Wajib Kemasan
+                </h3>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="flex items-center space-x-2 text-gray-700">
+                        <span class="text-green-500">✔</span> <span>Nama Brand</span>
+                    </div>
+                    <div class="flex items-center space-x-2 text-gray-700">
+                        <span class="text-green-500">✔</span> <span>Logo</span>
+                    </div>
+                    <div class="flex items-center space-x-2 text-gray-700">
+                        <span class="text-green-500">✔</span> <span>Komposisi</span>
+                    </div>
+                    <div class="flex items-center space-x-2 text-gray-700">
+                        <span class="text-green-500">✔</span> <span>Berat Bersih</span>
+                    </div>
+                    <div class="flex items-center space-x-2 text-gray-700">
+                        <span class="text-green-500">✔</span> <span>Kode Produksi</span>
+                    </div>
+                    <div class="flex items-center space-x-2 text-gray-700">
+                        <span class="text-green-500">✔</span> <span>Narasi Produk</span>
+                    </div>
+                </div>
+                <div class="mt-8 p-4 bg-yellow-50 border border-yellow-200 rounded text-sm text-yellow-800">
+                    <strong>Tips:</strong> Pastikan tipografi mudah dibaca dan memiliki hierarki yang jelas antara judul brand dan informasi pendukung.
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-800 text-white py-12 text-center">
+        <div class="container mx-auto px-4">
+            <blockquote class="text-xl md:text-2xl font-serif italic mb-6 text-gray-300">
+                “Good design is a lot like clear thinking made visual.”
+            </blockquote>
+            <p class="text-gray-500 mb-8">– Edward Tufte</p>
+            <p class="text-sm text-gray-600">DKV Grade XI Design Brief Infographic</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- DATA PROCESSING UTILITIES ---
+
+        // Utility to Wrap Labels > 16 chars
+        const wrapLabel = (str, maxLen = 16) => {
+            if (str.length <= maxLen) return str;
+            const words = str.split(' ');
+            const lines = [];
+            let currentLine = words[0];
+
+            for (let i = 1; i < words.length; i++) {
+                if ((currentLine + " " + words[i]).length <= maxLen) {
+                    currentLine += " " + words[i];
+                } else {
+                    lines.push(currentLine);
+                    currentLine = words[i];
+                }
+            }
+            lines.push(currentLine);
+            return lines;
+        };
+
+        // Standard Tooltip Configuration
+        const standardTooltipConfig = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            }
+        };
+
+        // --- CHART GENERATION ---
+
+        // 1. Rubric Chart (Donut)
+        // Shows the distribution of grading criteria
+        const ctxRubric = document.getElementById('rubricChart').getContext('2d');
+        const rubricLabels = ["Orisinalitas Ide", "Fungsionalitas", "Estetika Visual", "Kerapihan Maket"];
+        // Process labels for wrapping
+        const processedRubricLabels = rubricLabels.map(l => wrapLabel(l));
+
+        new Chart(ctxRubric, {
+            type: 'doughnut',
+            data: {
+                labels: processedRubricLabels,
+                datasets: [{
+                    data: [30, 25, 25, 20],
+                    backgroundColor: [
+                        '#6D28D9', // Purple
+                        '#DB2777', // Pink
+                        '#EA580C', // Orange
+                        '#0D9488'  // Teal
+                    ],
+                    borderWidth: 0,
+                    hoverOffset: 10
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            font: { size: 12 },
+                            padding: 20
+                        }
+                    },
+                    tooltip: standardTooltipConfig,
+                    title: {
+                        display: true,
+                        text: 'Komposisi Nilai (%)',
+                        font: { size: 16 }
+                    }
+                },
+                layout: {
+                    padding: 20
+                }
+            }
+        });
+
+        // 2. Timeline Chart (Horizontal Bar)
+        // Shows the 4 distinct weeks of the project
+        const ctxTimeline = document.getElementById('timelineChart').getContext('2d');
+        const timelineLabels = [
+            "Minggu 1: Riset & Sketsa",
+            "Minggu 2: Pola & Digital",
+            "Minggu 3: Finishing",
+            "Minggu 4: Prototype"
+        ];
+        const processedTimelineLabels = timelineLabels.map(l => wrapLabel(l, 20)); // slightly larger limit for timeline
+
+        new Chart(ctxTimeline, {
+            type: 'bar',
+            data: {
+                labels: processedTimelineLabels,
+                datasets: [{
+                    label: 'Durasi (Minggu)',
+                    data: [1, 1, 1, 1], // Equal duration, showing sequence
+                    backgroundColor: [
+                        '#6D28D9',
+                        '#DB2777',
+                        '#EA580C',
+                        '#0D9488'
+                    ],
+                    borderRadius: 8,
+                    barThickness: 30
+                }]
+            },
+            options: {
+                indexAxis: 'y', // Horizontal Bar
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: {
+                        display: false, // Hide x axis numbers as they are just "1 week" units
+                        max: 1.2
+                    },
+                    y: {
+                        grid: { display: false }
+                    }
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: standardTooltipConfig,
+                    title: {
+                        display: true,
+                        text: 'Fase Pengerjaan (Sekuensial)',
+                        font: { size: 16 }
+                    }
+                }
+            }
+        });
+
+    </script>
+</body>
+</html>
